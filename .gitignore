@@ -1,0 +1,46 @@
+# Dependencies (large folders)
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+**/dist/
+build/
+**/build/
+
+# Environment & secrets — NEVER commit these
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# TypeScript / tooling
+*.tsbuildinfo
+coverage/
+.cache/
+
+# Prisma (keep migrations; ignore local db files if any)
+*.db
+*.db-journal
+
+# Vite / misc
+.vite/
+*.local
+
+# Accidental duplicate configs
+frontend/vite.config.js
