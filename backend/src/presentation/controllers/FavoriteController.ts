@@ -4,6 +4,7 @@ import { AddFavoriteUseCase } from '../../application/favorites/AddFavoriteUseCa
 import { RemoveFavoriteUseCase } from '../../application/favorites/RemoveFavoriteUseCase';
 import { AuthenticatedRequest } from '../middleware/authMiddleware';
 import { UnauthorizedError } from '../../shared/errors/AppError';
+import { MESSAGES } from '../../shared/constants/messages';
 
 export class FavoriteController {
   constructor(
@@ -53,7 +54,7 @@ export class FavoriteController {
       if (!req.user) throw new UnauthorizedError();
       const spoonacularId = parseInt(String(req.params.spoonacularId), 10);
       await this.removeUseCase.execute(req.user.id, spoonacularId);
-      res.json({ data: { message: 'Removed from favorites' } });
+      res.json({ data: { message: MESSAGES.FAVORITES.REMOVED_SUCCESS } });
     } catch (error) {
       next(error);
     }

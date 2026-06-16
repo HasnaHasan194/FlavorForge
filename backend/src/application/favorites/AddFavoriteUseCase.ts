@@ -1,5 +1,6 @@
 import { IFavoriteRepository } from '../../domain/ports/IFavoriteRepository';
 import { ConflictError } from '../../shared/errors/AppError';
+import { MESSAGES } from '../../shared/constants/messages';
 
 export interface AddFavoriteInput {
   userId: string;
@@ -15,7 +16,7 @@ export class AddFavoriteUseCase {
   async execute(input: AddFavoriteInput) {
     const exists = await this.favoriteRepo.exists(input.userId, input.spoonacularId);
     if (exists) {
-      throw new ConflictError('Recipe is already in favorites');
+      throw new ConflictError(MESSAGES.FAVORITES.ALREADY_IN_FAVORITES);
     }
 
     const saved = await this.favoriteRepo.add({

@@ -4,6 +4,7 @@ import { LoginUserUseCase } from '../../application/auth/LoginUserUseCase';
 import { LogoutUserUseCase } from '../../application/auth/LogoutUserUseCase';
 import { GetCurrentUserUseCase } from '../../application/auth/GetCurrentUserUseCase';
 import { AuthenticatedRequest } from '../middleware/authMiddleware';
+import { MESSAGES } from '../../shared/constants/messages';
 
 export class AuthController {
   constructor(
@@ -36,7 +37,7 @@ export class AuthController {
       if (req.rawToken) {
         await this.logoutUseCase.execute(req.rawToken);
       }
-      res.json({ data: { message: 'Logged out successfully' } });
+      res.json({ data: { message: MESSAGES.AUTH.LOGGED_OUT_SUCCESS } });
     } catch (error) {
       next(error);
     }
@@ -45,7 +46,7 @@ export class AuthController {
   me = async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     try {
       if (!req.user) {
-        res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'Not authenticated' } });
+        res.status(401).json({ error: { code: 'UNAUTHORIZED', message: MESSAGES.AUTH.NOT_AUTHENTICATED } });
         return;
       }
       const user = this.getCurrentUserUseCase.execute(req.user);

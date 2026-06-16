@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { SearchRecipesUseCase } from '../../application/recipes/SearchRecipesUseCase';
 import { GetRecipeDetailUseCase } from '../../application/recipes/GetRecipeDetailUseCase';
 import { ValidationError } from '../../shared/errors/AppError';
+import { MESSAGES } from '../../shared/constants/messages';
 
 export class RecipeController {
   constructor(
@@ -28,7 +29,7 @@ export class RecipeController {
     try {
       const id = parseInt(String(req.params.id), 10);
       if (isNaN(id)) {
-        throw new ValidationError('Invalid recipe ID');
+        throw new ValidationError(MESSAGES.VALIDATION.INVALID_RECIPE_ID);
       }
       const result = await this.detailUseCase.execute(id);
       res.json({ data: result });

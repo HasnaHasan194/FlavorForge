@@ -1,3 +1,5 @@
+import { MESSAGES } from '../constants/messages';
+
 export type ErrorCode =
   | 'VALIDATION_ERROR'
   | 'UNAUTHORIZED'
@@ -25,13 +27,13 @@ export class ValidationError extends AppError {
 }
 
 export class UnauthorizedError extends AppError {
-  constructor(message = 'Unauthorized') {
+  constructor(message: string = MESSAGES.AUTH.UNAUTHORIZED) {
     super('UNAUTHORIZED', message, 401);
   }
 }
 
 export class NotFoundError extends AppError {
-  constructor(message = 'Resource not found') {
+  constructor(message: string = MESSAGES.GENERAL.RESOURCE_NOT_FOUND) {
     super('NOT_FOUND', message, 404);
   }
 }
@@ -43,7 +45,7 @@ export class ConflictError extends AppError {
 }
 
 export class ExternalApiError extends AppError {
-  constructor(message = 'External recipe service unavailable') {
+  constructor(message: string = MESSAGES.EXTERNAL_API.SERVICE_UNAVAILABLE) {
     super('EXTERNAL_API_ERROR', message, 502);
   }
 }

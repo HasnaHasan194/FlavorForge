@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import { z } from 'zod';
+import { MESSAGES } from '../shared/constants/messages';
 
 dotenv.config();
 
@@ -13,12 +14,11 @@ const envSchema = z.object({
   DATABASE_URL: z.string().min(1),
   SPOONACULAR_API_KEY: z
     .string()
-    .min(10, 'SPOONACULAR_API_KEY is required')
+    .min(10, MESSAGES.ENV.API_KEY_REQUIRED)
     .refine(
       (key) => !PLACEHOLDER_API_KEYS.includes(key.trim().toLowerCase()),
       {
-        message:
-          'SPOONACULAR_API_KEY is still a placeholder. Get a free key at https://spoonacular.com/food-api/console and set it in backend/.env',
+        message: MESSAGES.ENV.API_KEY_PLACEHOLDER,
       }
     ),
   PORT: z.coerce.number().default(3333),

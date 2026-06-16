@@ -2,6 +2,7 @@ import { IUserRepository } from '../../domain/ports/IUserRepository';
 import { IAccessTokenRepository } from '../../domain/ports/IAccessTokenRepository';
 import { IPasswordHasher } from '../../domain/ports/IPasswordHasher';
 import { ConflictError } from '../../shared/errors/AppError';
+import { MESSAGES } from '../../shared/constants/messages';
 import { generateRawToken, hashToken } from '../../shared/utils/token';
 import { env } from '../../config/env';
 
@@ -26,7 +27,7 @@ export class RegisterUserUseCase {
   async execute(input: RegisterInput): Promise<AuthResult> {
     const existing = await this.userRepo.findByEmail(input.email.toLowerCase());
     if (existing) {
-      throw new ConflictError('Email is already registered');
+      throw new ConflictError(MESSAGES.AUTH.EMAIL_ALREADY_REGISTERED);
     }
 
     const passwordHash = await this.passwordHasher.hash(input.password);

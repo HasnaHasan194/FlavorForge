@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { ZodError } from 'zod';
 import { AppError } from '../../shared/errors/AppError';
+import { MESSAGES } from '../../shared/constants/messages';
 
 export function errorHandler(
   err: Error,
@@ -25,6 +26,6 @@ export function errorHandler(
 
   console.error(err);
   res.status(500).json({
-    error: { code: 'INTERNAL_ERROR', message: 'An unexpected error occurred' },
+    error: { code: 'INTERNAL_ERROR', message: MESSAGES.GENERAL.UNEXPECTED_ERROR },
   });
 }

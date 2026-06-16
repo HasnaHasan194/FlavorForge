@@ -10,6 +10,7 @@ import {
 } from '../../domain/entities/Recipe';
 import { IRecipeApiClient } from '../../domain/ports/IRecipeApiClient';
 import { AppError, ExternalApiError, NotFoundError } from '../../shared/errors/AppError';
+import { MESSAGES } from '../../shared/constants/messages';
 
 const BASE_URL = 'https://api.spoonacular.com';
 
@@ -130,7 +131,7 @@ export class SpoonacularRecipeApiClient implements IRecipeApiClient {
       };
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 404) {
-        throw new NotFoundError('Recipe not found');
+        throw new NotFoundError(MESSAGES.RECIPE.NOT_FOUND);
       }
       throw this.mapError(error, 'fetch recipe details');
     }
@@ -139,9 +140,9 @@ export class SpoonacularRecipeApiClient implements IRecipeApiClient {
   private mapError(error: unknown, action: string): AppError {
     if (!axios.isAxiosError(error)) {
       if (error instanceof Error && error.message.includes('ENOTFOUND')) {
-        return new ExternalApiError('Cannot reach Spoonacular API. Check your internet connection.');
+        return new ExternalApiError(MESSAGES.EXTERNAL_API.SPOONACULAR_UNREACHABLE);
       }
-      return new ExternalApiError(`Failed to ${action}`);
+      return new ExternalApiError(MESSAGES.EXTERNAL_API.failedAction(action));
     }
 
     const status = error.response?.status;
@@ -160,21 +161,17 @@ export class SpoonacularRecipeApiClient implements IRecipeApiClient {
 
     switch (status) {
       case 401:
-        return new ExternalApiError(
-          'Invalid Spoonacular API key. Update SPOONACULAR_API_KEY in backend/.env with your key from https://spoonacular.com/food-api/console'
-        );
+        return new ExternalApiError(MESSAGES.EXTERNAL_API.INVALID_API_KEY);
       case 402:
       case 429:
-        return new ExternalApiError(
-          'Recipe API quota exceeded. Wait for daily reset or upgrade your Spoonacular plan.'
-        );
+        return new ExternalApiError(MESSAGES.EXTERNAL_API.QUOTA_EXCEEDED);
       case 403:
         return new ExternalApiError(
-          spoonacularMessage ?? 'Spoonacular API access forbidden. Check your API key permissions.'
+          spoonacularMessage ?? MESSAGES.EXTERNAL_API.ACCESS_FORBIDDEN
         );
       default:
         return new ExternalApiError(
-          spoonacularMessage ?? `Failed to ${action}. Please try again later.`
+          spoonacularMessage ?? MESSAGES.EXTERNAL_API.failedActionRetry(action)
         );
     }
   }
