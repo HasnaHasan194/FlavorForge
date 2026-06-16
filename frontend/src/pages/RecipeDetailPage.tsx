@@ -7,6 +7,7 @@ import { LoadingSpinner } from '../components/LoadingSpinner';
 import { ErrorAlert } from '../components/ErrorAlert';
 import { getErrorMessage } from '../api/client';
 import { showError } from '../lib/toast';
+import { MESSAGES } from '../constants/messages';
 
 const linkClass = 'text-brown-mid hover:text-brown-deep hover:underline font-medium';
 const cardClass = 'bg-cream-light rounded-2xl shadow-sm border border-warm-border p-6';
@@ -26,7 +27,7 @@ export function RecipeDetailPage() {
 
   useEffect(() => {
     if (error) {
-      showError(getErrorMessage(error) || 'Recipe not found');
+      showError(getErrorMessage(error) || MESSAGES.RECIPE.NOT_FOUND);
     }
   }, [error]);
 
@@ -47,7 +48,7 @@ export function RecipeDetailPage() {
   if (error || !recipe) {
     return (
       <div className="space-y-4">
-        <ErrorAlert message={getErrorMessage(error) || 'Recipe not found'} />
+        <ErrorAlert message={getErrorMessage(error) || MESSAGES.RECIPE.NOT_FOUND} />
         <Link to="/" className={linkClass}>
           ← Back to search
         </Link>

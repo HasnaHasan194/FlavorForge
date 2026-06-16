@@ -9,6 +9,7 @@ import {
 } from 'react';
 import * as authApi from '../api/auth';
 import { showSuccess } from '../lib/toast';
+import { MESSAGES } from '../constants/messages';
 import type { User } from '../types';
 
 interface AuthContextValue {
@@ -60,7 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const result = await authApi.login({ email, password });
       persistToken(result.token);
       setUser(result.user);
-      showSuccess('Logged in successfully');
+      showSuccess(MESSAGES.AUTH.LOGGED_IN_SUCCESS);
     },
     [persistToken]
   );
@@ -70,7 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const result = await authApi.register({ email, password, name });
       persistToken(result.token);
       setUser(result.user);
-      showSuccess('Account created successfully');
+      showSuccess(MESSAGES.AUTH.ACCOUNT_CREATED_SUCCESS);
     },
     [persistToken]
   );
@@ -83,7 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     persistToken(null);
     setUser(null);
-    showSuccess('Logged out successfully');
+    showSuccess(MESSAGES.AUTH.LOGGED_OUT_SUCCESS);
   }, [persistToken]);
 
   const value = useMemo(
@@ -104,6 +105,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
+  if (!ctx) throw new Error(MESSAGES.AUTH.HOOK_OUTSIDE_PROVIDER);
   return ctx;
 }

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import type { ApiError } from '../types';
+import { MESSAGES } from '../constants/messages';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3333/api';
 
@@ -23,10 +24,10 @@ export function getErrorMessage(error: unknown): string {
       return apiError.error.message;
     }
     if (error.code === 'ERR_NETWORK' || !error.response) {
-      return `Cannot reach the API at ${API_BASE_URL}. Start the backend with: cd backend && npm run dev`;
+      return MESSAGES.API.unreachable(API_BASE_URL);
     }
     return error.message;
   }
   if (error instanceof Error) return error.message;
-  return 'An unexpected error occurred';
+  return MESSAGES.API.UNEXPECTED_ERROR;
 }

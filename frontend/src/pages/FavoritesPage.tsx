@@ -7,6 +7,7 @@ import { ErrorAlert } from '../components/ErrorAlert';
 import { Pagination } from '../components/Pagination';
 import { getErrorMessage } from '../api/client';
 import { showError, showSuccess } from '../lib/toast';
+import { MESSAGES } from '../constants/messages';
 
 export function FavoritesPage() {
   const queryClient = useQueryClient();
@@ -22,7 +23,7 @@ export function FavoritesPage() {
     mutationFn: (spoonacularId: number) => removeFavorite(spoonacularId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['favorites'] });
-      showSuccess('Removed from favorites');
+      showSuccess(MESSAGES.FAVORITES.REMOVED_SUCCESS);
     },
     onError: (err) => showError(getErrorMessage(err)),
   });

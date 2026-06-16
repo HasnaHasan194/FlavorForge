@@ -3,6 +3,7 @@ import { addFavorite, listFavorites, removeFavorite } from '../api/favorites';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../api/client';
 import { showError, showSuccess } from '../lib/toast';
+import { MESSAGES } from '../constants/messages';
 import type { RecipeSummary } from '../types';
 
 export function useFavorites() {
@@ -28,7 +29,7 @@ export function useFavorites() {
       }),
     onSuccess: () => {
       invalidate();
-      showSuccess('Recipe saved to favorites');
+      showSuccess(MESSAGES.FAVORITES.SAVED_SUCCESS);
     },
     onError: (err) => showError(getErrorMessage(err)),
   });
@@ -37,7 +38,7 @@ export function useFavorites() {
     mutationFn: (spoonacularId: number) => removeFavorite(spoonacularId),
     onSuccess: () => {
       invalidate();
-      showSuccess('Removed from favorites');
+      showSuccess(MESSAGES.FAVORITES.REMOVED_SUCCESS);
     },
     onError: (err) => showError(getErrorMessage(err)),
   });
